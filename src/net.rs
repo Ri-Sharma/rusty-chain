@@ -1,6 +1,5 @@
 use crate::PeerBook;
 use crate::net::WireMessage::{Hello, Peers, Ping, Pong};
-use rand::RngExt;
 use serde::{Deserialize, Serialize};
 use std::net::SocketAddr;
 use std::sync::Arc;
@@ -257,15 +256,15 @@ async fn run_peer_io(
 }
 
 fn random_u64() -> u64 {
-    rand::rng().random::<u64>()
+    rand::random::<u64>()
 }
 
 // -----------------------------------------------------------------------------------------------------
 
 #[cfg(test)]
 mod tests {
-    use std::collections::HashSet;
     use super::*;
+    use std::collections::HashSet;
     use std::net::{Ipv4Addr, SocketAddrV4};
     use std::sync::Mutex;
     use tokio::net::TcpListener;
