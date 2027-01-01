@@ -1,17 +1,15 @@
-use crate::net::{
-    connect_and_spawn, spawn_peer,
-};
+use crate::net::{connect_and_spawn, spawn_peer};
 use clap::Parser;
 use std::collections::HashSet;
 use std::error::Error;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::sync::{Arc, Mutex};
 use tokio::net::TcpListener;
-// use tokio::net::unix::SocketAddr;
 use tracing::{error, info};
 use tracing_subscriber::EnvFilter;
 
 mod net;
+mod types;
 
 #[derive(Parser)]
 struct Args {
@@ -60,8 +58,6 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
 #[cfg(test)]
 mod tests {
-    
-    
 
     // #[test]
     // fn verify_cli() {
